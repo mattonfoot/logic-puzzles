@@ -477,7 +477,10 @@ captures are for.
    unaided; a wrong guess is the solution. The
    clock starts when you ask for the first clue — with nothing to go on there
    is nothing to solve, so the time spent reading the sets is not part of it —
-   and stops when the last square is right. The board takes no marks before
+   and stops when the last square is right. It also stops whenever the board is
+   not in front of anybody: the phone locked, the screen gone, a call taken, the
+   app put away. A puzzle somebody slept on is not a puzzle that took nine
+   hours, and the clock is what the finish is measured by. The board takes no marks before
    that first clue either, since a mark made with nothing to go on is a guess,
    and a square tapped early buzzes and says why: *Nothing to go on yet — tap
    Clue for the first one.* Every time rather than once, because it answers a

@@ -30,6 +30,7 @@ import { formatDate, shareResult } from '../game/share';
 import type { Completion, CompletionInput } from '../game/usePersistence';
 import { useAutosave } from '../game/useAutosave';
 import { plural, t } from '../i18n';
+import { useAppActive } from '../game/useAppActive';
 import { useTimer } from '../game/useTimer';
 import { clueAttributes } from '../puzzle/describe';
 import type { Attribute, Puzzle } from '../puzzle/types';
@@ -227,8 +228,13 @@ export function GameScreen({
   // not shown while playing — a clock counting up is a thing to watch rather
   // than a thing to use — but it is kept, saved, and read out at the finish.
   const started = cluesSeen.size > 0;
+  // And it stops whenever the board is not in front of anybody: the phone
+  // locked, the screen went, the player took a call or went to another app. A
+  // puzzle somebody thought about overnight is not a puzzle that took nine
+  // hours, and the clock is what the finish is measured by.
+  const active = useAppActive();
   const { seconds, elapsed } = useTimer(
-    started && !solved,
+    started && !solved && active,
     `${puzzle.seed}:${attempt}`,
     attempt === 0 ? (resumed?.seconds ?? 0) : 0,
   );
